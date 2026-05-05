@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVerse - Premium Online Shopping</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <i class="fas fa-store"></i>
+                <span>ShopVerse</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="nav-action-btn" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon dark-mode-icon"></i>
+                </button>
+                <a href="cart.html" class="nav-action-btn" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count" style="display:none;">0</span>
+                </a>
+                <a href="cart.html" class="nav-action-btn" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="nav-brand">
+                <i class="fas fa-store"></i>
+                <span>ShopVerse</span>
+            </a>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-link active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="shop.html" class="mobile-nav-link"><i class="fas fa-th-large"></i> Shop</a></li>
+            <li><a href="cart.html" class="mobile-nav-link"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="#" class="mobile-nav-link" id="darkModeToggleMobile"><i class="fas fa-moon dark-mode-icon"></i> Dark Mode</a></li>
+        </ul>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    New Collection 2025
+                </div>
+                <h1 class="hero-title">
+                    Discover Your <span class="highlight">Perfect Style</span> Today
+                </h1>
+                <p class="hero-description">
+                    Explore our curated collection of premium products. From trending shoes to cutting-edge electronics, find everything you need at unbeatable prices.
+                </p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </a>
+                    <a href="#featured" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-fire"></i> View Featured
+                    </a>
+                </div>
+                <div class="hero-search">
+                    <form class="search-form" action="shop.html" method="GET">
+                        <div class="search-wrapper">
+                            <input type="text" name="search" class="search-input" placeholder="Search for products, brands...">
+                            <button type="submit" class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12K+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Customers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600" alt="Shopping">
+                    <div class="floating-card card-1">
+                        <div class="card-icon green">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="card-text">
+                            <small>Delivery</small>
+                            <strong>Free Shipping</strong>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-icon purple">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="card-text">
+                            <small>Guarantee</small>
+                            <strong>Secure Payment</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATEGORIES ==================== -->
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-th-large"></i> Categories</div>
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle">Browse our wide range of product categories</p>
+            </div>
+            <div class="categories-grid">
+                <a href="shop.html?category=Shoes" class="category-card">
+                    <div class="category-icon shoes"><i class="fas fa-shoe-prints"></i></div>
+                    <h3>Shoes</h3>
+                    <p>4 Products</p>
+                </a>
+                <a href="shop.html?category=Clothing" class="category-card">
+                    <div class="category-icon clothing"><i class="fas fa-tshirt"></i></div>
+                    <h3>Clothing</h3>
+                    <p>3 Products</p>
+                </a>
+                <a href="shop.html?category=Electronics" class="category-card">
+                    <div class="category-icon electronics"><i class="fas fa-laptop"></i></div>
+                    <h3>Electronics</h3>
+                    <p>3 Products</p>
+                </a>
+                <a href="shop.html?category=Accessories" class="category-card">
+                    <div class="category-icon accessories"><i class="fas fa-gem"></i></div>
+                    <h3>Accessories</h3>
+                    <p>2 Products</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED PRODUCTS ==================== -->
+    <section class="section" id="featured" style="background: var(--bg-primary);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-fire"></i> Featured</div>
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Hand-picked products just for you</p>
+            </div>
+            <div class="products-grid" id="featuredProducts"></div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="shop.html" class="btn btn-primary btn-lg">
+                    View All Products <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US ==================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><i class="fas fa-star"></i> Why Us</div>
+                <h2 class="section-title">Why Choose ShopVerse?</h2>
+                <p class="section-subtitle">We provide the best shopping experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-truck"></i></div>
+                    <h3>Free Shipping</h3>
+                    <p>Free delivery on orders above Rs. 5,000</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure payment methods</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-undo"></i></div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day hassle-free return policy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Round the clock customer support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section class="section">
+        <div class="container">
+            <div class="newsletter-section">
+                <h2>Stay Updated!</h2>
+                <p>Subscribe to our newsletter and get 10% off on your first order</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('🎉 Subscribed Successfully!', 'success');">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-brand">
+                        <i class="fas fa-store" style="color: var(--primary);"></i>
+                        <span>ShopVerse</span>
+                    </div>
+                    <p>Your one-stop destination for premium products at unbeatable prices. Quality guaranteed with every purchase.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="shop.html">Shop</a>
+                        <a href="cart.html">Cart</a>
+                        <a href="#">About Us</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Categories</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=Shoes">Shoes</a>
+                        <a href="shop.html?category=Clothing">Clothing</a>
+                        <a href="shop.html?category=Electronics">Electronics</a>
+                        <a href="shop.html?category=Accessories">Accessories</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</a>
+                        <a href="#"><i class="fas fa-phone"></i> +92 300 1234567</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@shopverse.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ShopVerse. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-stripe"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Load featured products
+        document.addEventListener('DOMContentLoaded', () => {
+            const featuredGrid = document.getElementById('featuredProducts');
+            const featuredProducts = products.filter(p => p.featured);
+            featuredGrid.innerHTML = featuredProducts.map(p => createProductCard(p)).join('');
+            updateWishlistIcons();
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('visible', window.scrollY > 300);
+            });
+        });
+    </script>
+</body>
+</html>

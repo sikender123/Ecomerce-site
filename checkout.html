@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopVerse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand"><i class="fas fa-store"></i><span>ShopVerse</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-action-btn" id="darkModeToggle"><i class="fas fa-moon dark-mode-icon"></i></button>
+                <a href="cart.html" class="nav-action-btn"><i class="far fa-heart"></i><span class="wishlist-count" style="display:none;">0</span></a>
+                <a href="cart.html" class="nav-action-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count" style="display:none;">0</span></a>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="nav-brand"><i class="fas fa-store"></i><span>ShopVerse</span></a>
+            <button class="close-menu" id="closeMenu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="shop.html" class="mobile-nav-link"><i class="fas fa-th-large"></i> Shop</a></li>
+            <li><a href="cart.html" class="mobile-nav-link"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="#" class="mobile-nav-link" id="darkModeToggleMobile"><i class="fas fa-moon dark-mode-icon"></i> Dark Mode</a></li>
+        </ul>
+    </div>
+
+    <!-- CHECKOUT PAGE -->
+    <div class="checkout-page">
+        <div class="container">
+            <h1 class="checkout-title">
+                <i class="fas fa-credit-card"></i> Checkout
+            </h1>
+
+            <div class="checkout-layout">
+                <!-- Checkout Form -->
+                <div class="checkout-form-wrapper">
+                    <form id="checkoutForm" onsubmit="handlePlaceOrder(event)">
+                        <div class="form-section-title">
+                            <i class="fas fa-user"></i> Personal Information
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Full Name <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number <span class="required">*</span></label>
+                                <input type="tel" class="form-control" id="phone" placeholder="e.g. 0300-1234567" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City <span class="required">*</span></label>
+                                <select class="form-control" id="city" required>
+                                    <option value="">Select City</option>
+                                    <option value="Karachi">Karachi</option>
+                                    <option value="Lahore">Lahore</option>
+                                    <option value="Islamabad">Islamabad</option>
+                                    <option value="Rawalpindi">Rawalpindi</option>
+                                    <option value="Faisalabad">Faisalabad</option>
+                                    <option value="Multan">Multan</option>
+                                    <option value="Peshawar">Peshawar</option>
+                                    <option value="Quetta">Quetta</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title" style="margin-top:24px;">
+                            <i class="fas fa-map-marker-alt"></i> Delivery Address
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Complete Address <span class="required">*</span></label>
+                            <textarea class="form-control" id="address" placeholder="House/Flat No, Street, Area, Landmark..." rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Order Notes (Optional)</label>
+                            <textarea class="form-control" id="notes" placeholder="Any special instructions..." rows="2"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg btn-block" style="margin-top:24px;">
+                            <i class="fas fa-check-circle"></i> Place Order
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="checkout-order-summary" id="checkoutSummary">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="order-success-modal" id="orderSuccessModal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Order Placed Successfully! 🎉</h2>
+            <p>Thank you for your order. You will receive a confirmation email shortly.</p>
+            <div style="margin-bottom:16px;">
+                <strong>Order ID:</strong> <span id="orderId"></span>
+            </div>
+            <a href="index.html" class="btn btn-primary btn-lg">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="shop.html" class="btn btn-secondary btn-lg" style="margin-top:10px;">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-brand"><i class="fas fa-store" style="color:var(--primary);"></i><span>ShopVerse</span></div>
+                    <p>Your one-stop destination for premium products.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="shop.html">Shop</a>
+                        <a href="cart.html">Cart</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Categories</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=Shoes">Shoes</a>
+                        <a href="shop.html?category=Clothing">Clothing</a>
+                        <a href="shop.html?category=Electronics">Electronics</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</a>
+                        <a href="#"><i class="fas fa-phone"></i> +92 300 1234567</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ShopVerse. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function renderCheckoutSummary() {
+            const cart = getCart();
+            const summaryContainer = document.getElementById('checkoutSummary');
+
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            const subtotal = getCartTotal();
+            const shipping = subtotal > 5000 ? 0 : 250;
+            const total = subtotal + shipping;
+
+            summaryContainer.innerHTML = `
+                <h3>Order Summary</h3>
+                ${cart.map(item => `
+                    <div class="checkout-item">
+                        <div class="checkout-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="checkout-item-details">
+                            <h4>${item.name}</h4>
+                            <span class="qty">${item.selectedColor} | ${item.selectedSize} × ${item.quantity}</span>
+                        </div>
+                        <div class="checkout-item-price">${formatPrice(item.price * item.quantity)}</div>
+                    </div>
+                `).join('')}
+                <div class="summary-divider"></div>
+                <div class="summary-row">
+                    <span class="label">Subtotal</span>
+                    <span class="value">${formatPrice(subtotal)}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label">Shipping</span>
+                    <span class="value">${shipping === 0 ? '<span style="color:var(--success);">FREE</span>' : formatPrice(shipping)}</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total">
+                    <span class="label">Total</span>
+                    <span class="value">${formatPrice(total)}</span>
+                </div>
+            `;
+        }
+
+        function handlePlaceOrder(e) {
+            e.preventDefault();
+
+            const form = document.getElementById('checkoutForm');
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const city = document.getElementById('city').value;
+            const address = document.getElementById('address').value.trim();
+
+            // Validation
+            if (!fullName || !email || !phone || !city || !address) {
+                showToast('Please fill all required fields!', 'error');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showToast('Please enter a valid email!', 'error');
+                return;
+            }
+
+            // Generate order ID
+            const orderId = 'SV-' + Date.now().toString(36).toUpperCase();
+            document.getElementById('orderId').textContent = orderId;
+
+            // Clear cart
+            clearCart();
+
+            // Show success modal
+            document.getElementById('orderSuccessModal').classList.add('active');
+
+            showToast('🎉 Order placed successfully!', 'success');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckoutSummary();
+        });
+    </script>
+</body>
+</html>

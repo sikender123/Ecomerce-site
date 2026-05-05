@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - ShopVerse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <i class="fas fa-store"></i>
+                <span>ShopVerse</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-action-btn" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon dark-mode-icon"></i>
+                </button>
+                <a href="cart.html" class="nav-action-btn" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count" style="display:none;">0</span>
+                </a>
+                <a href="cart.html" class="nav-action-btn" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="nav-brand"><i class="fas fa-store"></i><span>ShopVerse</span></a>
+            <button class="close-menu" id="closeMenu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="shop.html" class="mobile-nav-link active"><i class="fas fa-th-large"></i> Shop</a></li>
+            <li><a href="cart.html" class="mobile-nav-link"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="#" class="mobile-nav-link" id="darkModeToggleMobile"><i class="fas fa-moon dark-mode-icon"></i> Dark Mode</a></li>
+        </ul>
+    </div>
+
+    <!-- SHOP PAGE -->
+    <div class="shop-page">
+        <div class="container">
+            <div class="shop-header">
+                <h1 class="shop-title">Our Products</h1>
+                <p class="shop-subtitle">Discover our complete collection of premium products</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div style="margin-bottom: 24px;">
+                <form class="search-form" id="shopSearchForm">
+                    <div class="search-wrapper">
+                        <input type="text" class="search-input" id="shopSearchInput" placeholder="Search products...">
+                        <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Mobile Filter Toggle -->
+            <button class="mobile-filter-toggle" id="mobileFilterToggle">
+                <i class="fas fa-filter"></i> Filters
+            </button>
+
+            <div class="shop-layout">
+                <!-- Filter Sidebar -->
+                <aside class="filter-sidebar" id="filterSidebar">
+                    <div class="filter-title">
+                        <i class="fas fa-sliders-h"></i> Filters
+                        <button style="margin-left:auto; background:none; color:var(--primary); font-size:0.85rem; font-weight:600;" onclick="resetFilters()">Reset All</button>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <div class="filter-group-title">Category</div>
+                        <div class="filter-options" id="categoryFilters">
+                            <label class="filter-option active" data-category="all">
+                                <input type="radio" name="category" value="all" checked> All Categories
+                            </label>
+                            <label class="filter-option" data-category="Shoes">
+                                <input type="radio" name="category" value="Shoes"> Shoes
+                            </label>
+                            <label class="filter-option" data-category="Clothing">
+                                <input type="radio" name="category" value="Clothing"> Clothing
+                            </label>
+                            <label class="filter-option" data-category="Electronics">
+                                <input type="radio" name="category" value="Electronics"> Electronics
+                            </label>
+                            <label class="filter-option" data-category="Accessories">
+                                <input type="radio" name="category" value="Accessories"> Accessories
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="filter-group">
+                        <div class="filter-group-title">Price Range</div>
+                        <div class="price-range-inputs">
+                            <input type="number" class="price-input" id="minPrice" placeholder="Min" min="0">
+                            <span>—</span>
+                            <input type="number" class="price-input" id="maxPrice" placeholder="Max" min="0">
+                        </div>
+                        <button class="btn btn-sm btn-primary" style="width:100%; margin-top:12px;" onclick="applyFilters()">
+                            Apply Price
+                        </button>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div class="filter-group">
+                        <div class="filter-group-title">Rating</div>
+                        <div class="filter-options" id="ratingFilters">
+                            <label class="filter-option active" data-rating="0">
+                                <input type="radio" name="rating" value="0" checked> All Ratings
+                            </label>
+                            <label class="filter-option" data-rating="4">
+                                <input type="radio" name="rating" value="4"> ⭐ 4 & Up
+                            </label>
+                            <label class="filter-option" data-rating="4.5">
+                                <input type="radio" name="rating" value="4.5"> ⭐ 4.5 & Up
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="shop-main">
+                    <div class="shop-toolbar">
+                        <div class="results-count" id="resultsCount">
+                            Showing <strong>12</strong> products
+                        </div>
+                        <div class="sort-wrapper">
+                            <label for="sortSelect">Sort by:</label>
+                            <select class="sort-select" id="sortSelect">
+                                <option value="newest">Newest First</option>
+                                <option value="price-low-high">Price: Low to High</option>
+                                <option value="price-high-low">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="shopProductsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Overlay for Mobile -->
+    <div class="menu-overlay" id="filterOverlay" style="z-index:1999;"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-brand"><i class="fas fa-store" style="color:var(--primary);"></i><span>ShopVerse</span></div>
+                    <p>Your one-stop destination for premium products at unbeatable prices.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="shop.html">Shop</a>
+                        <a href="cart.html">Cart</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Categories</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=Shoes">Shoes</a>
+                        <a href="shop.html?category=Clothing">Clothing</a>
+                        <a href="shop.html?category=Electronics">Electronics</a>
+                        <a href="shop.html?category=Accessories">Accessories</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</a>
+                        <a href="#"><i class="fas fa-phone"></i> +92 300 1234567</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ShopVerse. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Shop Page Logic
+        let currentFilters = {
+            category: 'all',
+            sort: 'newest',
+            minPrice: undefined,
+            maxPrice: undefined,
+            minRating: 0,
+            searchQuery: ''
+        };
+
+        function applyFilters() {
+            let filteredProducts = [...products];
+
+            // Apply search
+            if (currentFilters.searchQuery) {
+                filteredProducts = searchProducts(currentFilters.searchQuery);
+            }
+
+            // Get price inputs
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+            currentFilters.minPrice = minPrice ? parseInt(minPrice) : undefined;
+            currentFilters.maxPrice = maxPrice ? parseInt(maxPrice) : undefined;
+
+            // Apply filters
+            filteredProducts = filterProducts(filteredProducts, currentFilters);
+
+            // Render
+            renderShopProducts(filteredProducts);
+        }
+
+        function renderShopProducts(productList) {
+            const grid = document.getElementById('shopProductsGrid');
+            const resultsCount = document.getElementById('resultsCount');
+
+            if (productList.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No Products Found</h3>
+                        <p>Try adjusting your search or filters</p>
+                        <button class="btn btn-primary" style="margin-top:16px;" onclick="resetFilters()">Reset Filters</button>
+                    </div>
+                `;
+                resultsCount.innerHTML = 'Showing <strong>0</strong> products';
+            } else {
+                grid.innerHTML = productList.map(p => createProductCard(p)).join('');
+                resultsCount.innerHTML = `Showing <strong>${productList.length}</strong> products`;
+                updateWishlistIcons();
+            }
+        }
+
+        function resetFilters() {
+            currentFilters = {
+                category: 'all',
+                sort: 'newest',
+                minPrice: undefined,
+                maxPrice: undefined,
+                minRating: 0,
+                searchQuery: ''
+            };
+
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('sortSelect').value = 'newest';
+            document.getElementById('shopSearchInput').value = '';
+
+            // Reset radio buttons
+            document.querySelectorAll('#categoryFilters .filter-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.dataset.category === 'all') {
+                    opt.classList.add('active');
+                    opt.querySelector('input').checked = true;
+                }
+            });
+
+            document.querySelectorAll('#ratingFilters .filter-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.dataset.rating === '0') {
+                    opt.classList.add('active');
+                    opt.querySelector('input').checked = true;
+                }
+            });
+
+            applyFilters();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check URL params
+            const urlCategory = getUrlParam('category');
+            const urlSearch = getUrlParam('search');
+
+            if (urlCategory) {
+                currentFilters.category = urlCategory;
+                document.querySelectorAll('#categoryFilters .filter-option').forEach(opt => {
+                    opt.classList.remove('active');
+                    if (opt.dataset.category === urlCategory) {
+                        opt.classList.add('active');
+                        opt.querySelector('input').checked = true;
+                    }
+                });
+            }
+
+            if (urlSearch) {
+                currentFilters.searchQuery = urlSearch;
+                document.getElementById('shopSearchInput').value = urlSearch;
+            }
+
+            // Category filter change
+            document.querySelectorAll('#categoryFilters .filter-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('#categoryFilters .filter-option').forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    currentFilters.category = opt.dataset.category;
+                    applyFilters();
+                });
+            });
+
+            // Rating filter change
+            document.querySelectorAll('#ratingFilters .filter-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('#ratingFilters .filter-option').forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    currentFilters.minRating = parseFloat(opt.dataset.rating);
+                    applyFilters();
+                });
+            });
+
+            // Sort change
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentFilters.sort = e.target.value;
+                applyFilters();
+            });
+
+            // Shop search
+            document.getElementById('shopSearchForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                currentFilters.searchQuery = document.getElementById('shopSearchInput').value.trim();
+                applyFilters();
+            });
+
+            // Live search
+            document.getElementById('shopSearchInput').addEventListener('input', (e) => {
+                currentFilters.searchQuery = e.target.value.trim();
+                applyFilters();
+            });
+
+            // Mobile filter toggle
+            const filterToggle = document.getElementById('mobileFilterToggle');
+            const filterSidebar = document.getElementById('filterSidebar');
+            const filterOverlay = document.getElementById('filterOverlay');
+
+            if (filterToggle) {
+                filterToggle.addEventListener('click', () => {
+                    filterSidebar.classList.add('active');
+                    filterOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+
+            if (filterOverlay) {
+                filterOverlay.addEventListener('click', () => {
+                    filterSidebar.classList.remove('active');
+                    filterOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            }
+
+            // Back to top
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('visible', window.scrollY > 300);
+            });
+
+            // Initial render
+            applyFilters();
+        });
+    </script>
+</body>
+</html>
